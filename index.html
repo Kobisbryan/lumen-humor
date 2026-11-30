@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lúmen Humor — Rastreio Clínico Adaptativo de Transtornos do Humor</title>
+  <meta
+    name="description"
+    content="Plataforma de rastreio adaptativo com mais de 2.000 perguntas clínicas baseadas no DSM-5-TR e CID-11 para explorar possibilidades no espectro do humor, diferenciais e probabilidades."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <button id="brand-home-btn" class="brand" type="button" aria-label="Voltar para o início">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"></circle>
+            <path d="M12 2v3M12 19v3M4.93 4.93l2.12 2.12M16.95 16.95l2.12 2.12M2 12h3M19 12h3M4.93 19.07l2.12-2.12M16.95 7.05l2.12-2.12"></path>
+          </svg>
+        </span>
+        <span>
+          <span class="brand-name">Lúmen Humor</span>
+          <span class="brand-sub">Rastreio Adaptativo • DSM-5-TR &amp; CID-11</span>
+        </span>
+      </button>
+
+      <nav class="nav-tabs" aria-label="Navegação principal">
+        <button id="nav-home" class="nav-tab active" data-view="home" type="button">Início</button>
+        <button id="nav-quiz" class="nav-tab" data-view="quiz" type="button">
+          Avaliação <span id="nav-answered-badge" class="nav-badge">0</span>
+        </button>
+        <button id="nav-report" class="nav-tab" data-view="report" type="button">Resultados</button>
+        <button id="nav-bank" class="nav-tab" data-view="bank" type="button">
+          Banco <span id="nav-bank-total" class="nav-badge">2.060</span>
+        </button>
+      </nav>
+
+      <button id="open-crisis-btn" class="crisis-quick-btn" type="button">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"></path>
+        </svg>
+        Precisa de ajuda agora? CVV 188
+      </button>
+    </div>
+  </header>
+
+  <main class="main-container">
+    <!-- ==================== VIEW 1: INÍCIO ==================== -->
+    <section id="view-home" class="view active" aria-labelledby="hero-title">
+      <div id="resume-banner-slot"></div>
+
+      <div class="hero">
+        <div>
+          <p class="hero-kicker">Rastreio Clínico Adaptativo &amp; Apoio ao Autoconhecimento</p>
+          <h1 id="hero-title">Entenda os sinais do seu humor com clareza, acolhimento e rigor clínico.</h1>
+          <p class="hero-lead">
+            Construído sobre os critérios do <strong>DSM-5-TR</strong> e da <strong>CID-11</strong>, o Lúmen reúne um banco estruturado de
+            <strong>2.060 perguntas clínicas</strong> e seleciona dinamicamente as questões mais relevantes para o seu momento — estimando
+            a compatibilidade sintomática entre transtornos do humor, diagnósticos diferenciais e fatores médicos a investigar.
+          </p>
+          <div class="hero-actions">
+            <button id="start-essential-hero" class="btn btn-primary" type="button">
+              Iniciar Rastreio Adaptativo (30 perguntas)
+            </button>
+            <button id="start-deep-hero" class="btn btn-secondary" type="button">
+              Avaliação Aprofundada (75 perguntas)
+            </button>
+            <button id="explore-bank-hero" class="btn btn-ghost" type="button">
+              Explorar todas as 2.060 perguntas →
+            </button>
+          </div>
+          <p style="font-size: 0.84rem; color: var(--text-muted); max-width: 60ch;">
+            <strong>Privacidade total:</strong> nenhum dado é enviado a servidores externos e não pedimos seu nome ou CPF.
+            Suas respostas ficam salvas apenas localmente no seu navegador e podem ser apagadas com um clique.
+          </p>
+        </div>
+
+        <aside class="hero-metrics" aria-label="Resumo técnico da plataforma">
+          <div class="metric-row">
+            <div class="metric-value mono" id="hero-total-questions">2.060</div>
+            <div class="metric-label">Perguntas únicas calibradas em 12 domínios semiológicos, com motor adaptativo (CAT)</div>
+          </div>
+          <div class="metric-row">
+            <div class="metric-value mono">13</div>
+            <div class="metric-label">Hipóteses analisadas: 8 quadros/especificadores do humor + 5 diferenciais prioritários</div>
+          </div>
+          <div class="metric-row">
+            <div class="metric-value mono">4 Escalas</div>
+            <div class="metric-label">Pontuação determinística integrada de PHQ-9, GAD-7, MDQ e triagem de segurança C-SSRS</div>
+          </div>
+        </aside>
+      </div>
+
+      <section class="section-block" aria-labelledby="modes-title">
+        <div class="section-heading">
+          <h2 id="modes-title">Escolha a profundidade da sua avaliação</h2>
+          <p class="section-subtitle">Você pode parar, pausar ou responder mais perguntas do banco de 2.060 a qualquer momento.</p>
+        </div>
+
+        <div class="modes-grid">
+          <article class="mode-card recommended">
+            <div>
+              <span class="mode-tag">Recomendado para começar • 5–7 min</span>
+              <h3>Rastreio Adaptativo Essencial</h3>
+              <p>Nosso algoritmo escolhe em tempo real as ~30 perguntas de maior ganho de informação dentre as 2.060 do banco.</p>
+              <ul class="mode-list">
+                <li>Cobertura de humor, sono, energia, ansiedade e segurança</li>
+                <li>Ramificação inteligente para hipóteses mais prováveis</li>
+                <li>Relatório de probabilidades com opção de continuar aprofundando</li>
+              </ul>
+            </div>
+            <button class="btn btn-primary" data-start-mode="essential" type="button">Começar Essencial (~30)</button>
+          </article>
+
+          <article class="mode-card">
+            <div>
+              <span class="mode-tag">Investigação completa • 12–16 min</span>
+              <h3>Avaliação Clínica Aprofundada</h3>
+              <p>Aplica integralmente PHQ-9, GAD-7, rastreio bipolar (MDQ) e matriz completa de diferenciais (75 perguntas).</p>
+              <ul class="mode-list">
+                <li>Sub-escores validados completos para levar à consulta</li>
+                <li>Regras hierárquicas TB-I vs. TB-II vs. Depressão Unipolar</li>
+                <li>Diferenciação entre Burnout, Luto, TDAH e Padrão Borderline</li>
+              </ul>
+            </div>
+            <button class="btn btn-secondary" data-start-mode="deep" type="button">Começar Aprofundada (75)</button>
+          </article>
+
+          <article class="mode-card">
+            <div>
+              <span class="mode-tag">Sem limite • Até 2.060 perguntas</span>
+              <h3>Exploração Contínua</h3>
+              <p>Para quem deseja explorar nuances profundas de rotina, sono, gatilhos e curso longitudinal no próprio ritmo.</p>
+              <ul class="mode-list">
+                <li>Salva progresso automaticamente para continuar em outros dias</li>
+                <li>Medidor ao vivo de precisão estatística e intervalo de confiança</li>
+                <li>Sem repetição consecutiva de temas ou formulações</li>
+              </ul>
+            </div>
+            <button class="btn btn-secondary" data-start-mode="continuous" type="button">Iniciar Modo Contínuo</button>
+          </article>
+        </div>
+      </section>
+
+      <section class="section-block" style="padding-top: 0;" aria-labelledby="ethics-title">
+        <div class="ethics-grid">
+          <article class="editorial-panel">
+            <h3 id="ethics-title">O que este rastreio avalia</h3>
+            <p>
+              Além dos transtornos do humor propriamente ditos, o motor analisa condições frequentemente confundidas com depressão ou bipolaridade —
+              além do <strong>Passo 0</strong> de exclusão orgânica e substâncias (tireoide, anemia/B12, apneia do sono, álcool e medicações).
+            </p>
+            <div class="condition-pills" id="home-condition-pills"></div>
+          </article>
+
+          <article class="editorial-panel">
+            <h3>Compromisso Ético e Limite Clínico</h3>
+            <p>
+              <strong>Esta ferramenta oferece rastreio estruturado, nunca diagnóstico definitivo.</strong> As probabilidades exibidas ao final
+              representam a <em>compatibilidade sintomática</em> das suas respostas com critérios do DSM-5-TR e CID-11 (limitadas a no máximo 94%),
+              servindo como apoio educativo e um resumo organizado para conversar com um psiquiatra ou psicólogo.
+            </p>
+            <p style="margin-bottom: 0;">
+              Em qualquer indício de sofrimento agudo, ideação suicida ou emergência clínica, o sistema prioriza imediatamente o acolhimento e os
+              canais gratuitos de apoio 24 horas (<strong>CVV 188</strong>, <strong>SAMU 192</strong>, <strong>CAPS / UPA 24h</strong>).
+            </p>
+          </article>
+        </div>
+      </section>
+    </section>
+
+    <!-- ==================== VIEW 2: QUESTIONÁRIO ADAPTATIVO ==================== -->
+    <section id="view-quiz" class="view" aria-labelledby="quiz-question-text">
+      <div class="quiz-shell">
+        <div class="quiz-topbar">
+          <div class="quiz-stats">
+            <span>
+              Respondidas: <strong id="quiz-answered-count" class="mono">0</strong>
+              <span id="quiz-target-label" class="mono"> / 30</span>
+              <span style="color: var(--text-muted);">(banco de 2.060)</span>
+            </span>
+            <span>
+              Precisão estimada: <strong id="quiz-confidence-pct" class="mono">0%</strong>
+            </span>
+          </div>
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="quiz-progress-bar">
+            <div class="progress-fill" id="quiz-progress-fill" style="width: 0%;"></div>
+          </div>
+        </div>
+
+        <div id="quiz-milestone-slot"></div>
+
+        <article class="question-card" id="quiz-card">
+          <div class="question-meta">
+            <span class="domain-chip" id="quiz-domain-chip">Domínio Clínico</span>
+            <span class="window-chip" id="quiz-meta-right">Q0001 • Últimas 2 semanas</span>
+          </div>
+
+          <h2 class="question-text" id="quiz-question-text">Carregando pergunta...</h2>
+
+          <div class="options-stack" id="quiz-options-stack" role="radiogroup" aria-labelledby="quiz-question-text"></div>
+
+          <details class="criterion-details" id="quiz-criterion-details">
+            <summary>Por que esta pergunta importa clinicamente?</summary>
+            <p id="quiz-criterion-text"></p>
+          </details>
+        </article>
+
+        <div class="quiz-footer">
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <button id="quiz-prev-btn" class="btn btn-secondary btn-sm" type="button">← Anterior</button>
+            <button id="quiz-skip-btn" class="btn btn-ghost btn-sm" type="button">Pular esta pergunta</button>
+          </div>
+
+          <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+            <span style="font-size: 0.78rem; color: var(--text-muted);">Atalhos: teclas <span class="mono">1–5</span></span>
+            <button id="quiz-view-report-btn" class="btn btn-primary btn-sm" type="button">Ver Probabilidades Agora</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: RELATÓRIO DE PROBABILIDADES ==================== -->
+    <section id="view-report" class="view" aria-labelledby="report-main-title">
+      <div id="report-content"></div>
+    </section>
+
+    <!-- ==================== VIEW 4: EXPLORADOR DO BANCO (2.060 PERGUNTAS) ==================== -->
+    <section id="view-bank" class="view" aria-labelledby="bank-title">
+      <div class="section-heading">
+        <div>
+          <h2 id="bank-title">Explorador do Banco Clínico (2.060 Perguntas)</h2>
+          <p class="section-subtitle">
+            Pesquise por palavra-chave, filtre por domínio ou transtorno e responda perguntas específicas para refinar seu perfil em tempo real.
+          </p>
+        </div>
+        <button id="bank-go-report-btn" class="btn btn-primary btn-sm" type="button">Ver meu relatório atualizado</button>
+      </div>
+
+      <div class="bank-controls">
+        <div>
+          <label for="bank-search" class="sr-only">Buscar pergunta por palavra-chave</label>
+          <input id="bank-search" class="input-field" type="search" placeholder="Buscar por palavra (ex.: sono, férias, antidepressivo, culpa)..." />
+        </div>
+        <div>
+          <label for="bank-domain-filter" class="sr-only">Filtrar por domínio</label>
+          <select id="bank-domain-filter" class="select-field">
+            <option value="all">Todos os 12 domínios</option>
+          </select>
+        </div>
+        <div>
+          <label for="bank-condition-filter" class="sr-only">Filtrar por hipótese clínica</label>
+          <select id="bank-condition-filter" class="select-field">
+            <option value="all">Todas as 13 hipóteses</option>
+          </select>
+        </div>
+        <div>
+          <label for="bank-layer-filter" class="sr-only">Filtrar por camada</label>
+          <select id="bank-layer-filter" class="select-field">
+            <option value="all">Todas as camadas</option>
+            <option value="core">Núcleo Clínico &amp; Escalas (140)</option>
+            <option value="expanded">Semiologia Expandida (1.920)</option>
+            <option value="answered">Já respondidas por mim</option>
+            <option value="unanswered">Ainda não respondidas</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="bank-summary">
+        <span id="bank-results-count">Exibindo 2.060 perguntas</span>
+        <span id="bank-answered-summary">0 perguntas respondidas na sessão</span>
+      </div>
+
+      <div id="bank-list" class="bank-list"></div>
+      <div id="bank-pagination" class="pagination"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p style="margin-bottom: 6px;">
+      <strong>Lúmen Humor</strong> — Instrumento educativo e de rastreio adaptativo fundamentado no DSM-5-TR e na CID-11.
+      Não substitui consulta presencial com psiquiatra ou psicólogo.
+    </p>
+    <p style="margin: 0;">
+      Em crise emocional, ligue <strong>188 (CVV — Brasil, 24h gratuito)</strong> • Emergências: <strong>192 (SAMU)</strong> • Portugal: <strong>808 24 24 24 (SNS 24)</strong>.
+    </p>
+  </footer>
+
+  <!-- ==================== MODAL DE CRISE & PLANO DE SEGURANÇA ==================== -->
+  <div id="crisis-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="crisis-modal-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <h2 id="crisis-modal-title">Acolhimento e Canais de Apoio 24 horas</h2>
+          <p id="crisis-modal-subtitle" style="font-size: 0.92rem; color: var(--text-secondary); margin: 6px 0 0;">
+            Você não precisa carregar esse peso sozinho(a). Existe ajuda gratuita, sigilosa e imediata disponível agora.
+          </p>
+        </div>
+        <button id="close-crisis-modal" class="btn btn-ghost btn-sm" type="button" aria-label="Fechar janela">Fechar ✕</button>
+      </div>
+
+      <div id="crisis-reasons-slot"></div>
+      <div id="crisis-cards-slot" class="crisis-grid"></div>
+
+      <div style="font-size: 0.84rem; color: var(--text-secondary); margin-bottom: 14px;" id="crisis-intl-slot"></div>
+
+      <div class="safety-plan-box">
+        <h3 style="font-size: 1.12rem; margin-bottom: 6px;">Meu Plano de Segurança Pessoal (Stanley &amp; Brown)</h3>
+        <p style="font-size: 0.84rem; color: var(--text-secondary); margin-bottom: 12px;">
+          Preencha de forma breve para ter um guia prático salvo apenas no seu navegador nos momentos mais difíceis:
+        </p>
+        <div id="safety-plan-fields"></div>
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 14px;">
+          <button id="save-safety-plan-btn" class="btn btn-secondary btn-sm" type="button">Salvar Plano no Navegador</button>
+          <button id="resume-after-crisis-btn" class="btn btn-primary btn-sm" type="button">Estou seguro(a) — Voltar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
